@@ -5,9 +5,10 @@ const plantsSchema = new mongoose.Schema({
  
   name: String,
   category:String,
+  description:String,
   price: Number,
   quantity:Number,
-  img:String,
+  image:String,
   OFFICER_id: {type: mongoose.Schema.Types.ObjectId, ref: 'officer_table', required: true},
 
 

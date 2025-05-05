@@ -3,14 +3,19 @@ const mongoose = require('mongoose');
 // Define a schema for your data
 const complaintSchema = new mongoose.Schema({
  
-  complaint: String,
-  reply: String,
+
+  title:String,
+  description: String,
   date:Date,
-  USER_id: {type: mongoose.Schema.Types.ObjectId, ref: 'user', required: true},
+  reply:String,
+ FARMER_id: {type: mongoose.Schema.Types.ObjectId, ref: 'farmer_table', required: true},
+  
 
-
+ 
 });
 // Create a model from the schema
 const Complaint= mongoose.model('complaint_table', complaintSchema);
 
 module.exports = Complaint;
+
+//need to confirm before proccessing

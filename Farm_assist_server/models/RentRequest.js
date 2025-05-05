@@ -4,7 +4,7 @@ const mongoose = require('mongoose');
 const rentrequestSchema = new mongoose.Schema({
  
     FARMER_id: {type: mongoose.Schema.Types.ObjectId, ref: 'farmer_table', required: true},
-    RENT_EQP_ID: {type: mongoose.Schema.Types.ObjectId, ref: 'rentequipment_table', required: true},
+    RENT_EQP_ID: {type: mongoose.Schema.Types.ObjectId, ref: 'rentalequipment_table', required: true},
    from_date:Date,
    to_date:Date,
    amount:Number,

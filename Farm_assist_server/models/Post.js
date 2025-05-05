@@ -5,10 +5,9 @@ const postschema = new mongoose.Schema({
  
     FARMER_id: {type: mongoose.Schema.Types.ObjectId, ref: 'farmer_table', required: true},
     image:String,
-   
     description:String,
     date:Date,
-    time:TimeRanges
+   
   
 
 });

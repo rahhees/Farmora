@@ -8,7 +8,6 @@ const officerSchema = new mongoose.Schema({
     position: String,
     phone: Number,
     gender:String,
-    email:String,
     place:String,
     post:String,
     pin:Number,

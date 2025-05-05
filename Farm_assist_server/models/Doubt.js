@@ -7,8 +7,8 @@ const doubtSchema = new mongoose.Schema({
     OFFICER_id: {type: mongoose.Schema.Types.ObjectId, ref: 'officer_table', required: true},
     question:String,
     description:String,
-    status:String,
-    response:String
+    //status:String,
+    reply:String
   
 
 });

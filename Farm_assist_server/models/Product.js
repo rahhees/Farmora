@@ -8,15 +8,12 @@ const productSchema = new mongoose.Schema({
   price: Number,
   description:String,
   quantity:Number,
-  img:String,
-  USER_id: {type: mongoose.Schema.Types.ObjectId, ref: 'user_table', required: true},
+  image:String,
+  //USER_id: {type: mongoose.Schema.Types.ObjectId, ref: 'user_table', required: true},
   FARMER_id: {type: mongoose.Schema.Types.ObjectId, ref: 'farmer_table', required: true},
-
-  
-
 
 });
 // Create a model from the schema
-const Product = mongoose.model('plants_table', productSchema);
+const Product = mongoose.model('product_table', productSchema);
 
 module.exports = Product;

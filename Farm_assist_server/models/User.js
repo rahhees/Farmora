@@ -5,12 +5,13 @@ const userSchema = new mongoose.Schema({
    
     LOGIN_id: {type: mongoose.Schema.Types.ObjectId, ref: 'login_table', required: true},
  
-  name: String,
-  phone_no: Number,
-  e_mail:String,
-  place:String,
-  post:String,
-  pin:Number,
+    name: String,
+    gender:String,
+    phone: Number,
+    post: String,
+    place:String,
+    pin:Number,
+    image:String
 
 
 });

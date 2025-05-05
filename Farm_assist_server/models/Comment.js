@@ -7,7 +7,6 @@ const commentSchema = new mongoose.Schema({
     POST_id: {type: mongoose.Schema.Types.ObjectId, ref: 'post_table', required: true},
     comment:String,
     date:Date,
-    like:String
   
 
 });

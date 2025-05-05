@@ -4,14 +4,15 @@ const mongoose = require('mongoose');
 const farmerSchema = new mongoose.Schema({
  
     LOGIN_id: {type: mongoose.Schema.Types.ObjectId, ref: 'login_table', required: true},
- 
     name: String,
-    phone_no: Number,
-    e_mail:String,
+    gender:String,
+    phone: Number,
+  
     place:String,
     post:String,
     pin:Number,
-    adhar_no:Number
+    adharno:String,
+    image:String
 
 });
 // Create a model from the schema

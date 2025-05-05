@@ -1,133 +1,256 @@
-import React, { useEffect, useState } from 'react'
-import axios from 'axios';
-import { useForm } from 'react-hook-form';
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import Swal from "sweetalert2";
+import { Navbar, Nav, Button, Container, Table } from "react-bootstrap";
 
 export const Manage_officer = () => {
+  const [result, getResult] = useState([]);
 
-  const { register, handleSubmit, formState: { errors }, } = useForm();
-  const [result, getresult] = useState([])
   useEffect(() => {
     loaddata();
   }, []);
+
   function loaddata() {
-    axios({
-      method: 'post',
-      url: '/view_officer',
-    })
+    axios
+      .post("/view_officer")
       .then((response) => {
-        const res = response.data;
-        getresult(res.data || []);
-        console.log(res);
+        getResult(response.data.data || []);
       })
       .catch((error) => {
         if (error.response) {
-          console.log(error.response);
-          console.log(error.response.status);
-          console.log(error.response.headers);
+          console.error(error.response);
         }
       });
-
   }
-  function acceptofficer(lid) {
-   
-    axios({
-      method: 'post',
-      url: '/Admin_Accept_officer',
-      data:{"off_lid":lid}
-    })
+
+  function acceptOfficer(lid) {
+    axios
+      .post("/Admin_Accept_officer", { off_lid: lid })
       .then((response) => {
-        const res = response.data;
-        alert(res.status)
-        console.log(res);
+        Swal.fire({
+          title: "Accepted!",
+          text: response.data.status,
+          icon: "success",
+          confirmButtonColor: "#28A745",
+        });
+        loaddata();
       })
-      .catch((error) => {
-        if (error.response) {
-          console.log(error.response);
-          console.log(error.response.status);
-          console.log(error.response.headers);
-        }
+      .catch(() => {
+        Swal.fire({
+          title: "Error!",
+          text: "Something went wrong!",
+          icon: "error",
+          confirmButtonColor: "#DC3545",
+        });
       });
-
   }
-  function rejectofficer(lid) {
-    axios({
-      method: 'post',
-      url: '/Admin_Reject_officer',
-      data:{"off_lid":lid}
-    })
+
+  function rejectOfficer(lid) {
+    axios
+      .post("/Admin_Reject_officer", { off_lid: lid })
       .then((response) => {
-        const res = response.data;
-        alert(res.status)
-        console.log(res);
+        Swal.fire({
+          title: "Rejected!",
+          text: response.data.status,
+          icon: "success",
+          confirmButtonColor: "#DC3545",
+        });
+        loaddata();
       })
-      .catch((error) => {
-        if (error.response) {
-          console.log(error.response);
-          console.log(error.response.status);
-          console.log(error.response.headers);
-        }
+      .catch(() => {
+        Swal.fire({
+          title: "Error!",
+          text: "Something went wrong!",
+          icon: "error",
+          confirmButtonColor: "#DC3545",
+        });
       });
-
   }
+
+  function showImageFullScreen(imageUrl) {
+    Swal.fire({
+      imageUrl,
+      imageWidth: 400,
+      imageHeight: 400,
+      imageAlt: "Officer Image",
+      showConfirmButton: false,
+      background: "#fff",
+    });
+  }
+
+  const handleLogout = () => {
+    window.location = "/";
+  };
 
   return (
-    <div>
-      <h1>MANAGE OFFICER</h1>
-      <form id="form1" name="form1" method="post" action="">
-        <table border="1">
-          <tr>
-            <td colspan="8"><label>
+    <div style={{ display: "flex", height: "100vh", backgroundColor: "#f4f4f8" }}>
+      {/* Sidebar */}
+      <div
+        style={{
+          width: "250px",
+          backgroundColor: "#343A40",
+          color: "white",
+          padding: "20px",
+          minHeight: "100vh",
+          position: "fixed",
+          left: 0,
+          top: 0,
+          bottom: 0,
+        }}
+      >
+        <h3 className="text-center">Admin Panel</h3>
+        <Nav className="flex-column">
+          <Nav.Link href="/Admin_Manage_officer" style={{ color: "white", padding: "10px" }}>
+            Manage Officers
+          </Nav.Link>
+          <Nav.Link href="/admin_View_farmer" style={{ color: "white", padding: "10px" }}>
+            View Farmers
+          </Nav.Link>
+          <Nav.Link href="/admin_View_complaint" style={{ color: "white", padding: "10px" }}>
+            View Complaints
+          </Nav.Link>
+          <Nav.Link href="/admin_view_user" style={{ color: "white", padding: "10px" }}>
+            View Users
+          </Nav.Link>
+          <Nav.Link href="/admin_view_System_feedback" style={{ color: "white", padding: "10px" }}>
+            View Feedback
+          </Nav.Link>
+        </Nav>
+      </div>
 
-              <div align="left">
-                <input type="text" name="textfield" />
-                <input type="submit" name="Submit" value="search" />
-              </div>
-            </label></td>
-          </tr>
-          <tr>
-  <th style={{ width: '5%' }}>NO</th>
-  <th style={{ width: '15%' }}>NAME</th>
-  <th style={{ width: '10%' }}>POSITION</th>
-  <th style={{ width: '5%' }}>GENDER</th>
-  <th style={{ width: '10%' }}>PLACE</th>
-  <th style={{ width: '10%' }}>POST</th>
-  <th style={{ width: '5%' }}>PIN</th>
- <th style={{ width: '15%' }}>E-MAIL</th>
-  <th style={{ width: '10%' }}>PH-NO</th>
-  <th style={{ width: '10%' }}>IMAGE</th>
-  <th style={{ width: '5%' }}>EDIT/APPROVE</th>
-</tr>
+      {/* Main Content */}
+      <div style={{ flex: 1, marginLeft: "260px", width: "calc(100% - 260px)" }}>
+        {/* Navbar */}
+        <Navbar style={{ backgroundColor: "#343A40", padding: "10px" }} variant="dark">
+          <Container fluid>
+            <Navbar.Brand href="#" style={{ color: "white", fontSize: "20px" }}>
+              Dashboard
+            </Navbar.Brand>
+            <Nav className="ms-auto">
+              <Button variant="outline-light" onClick={handleLogout}>
+                Logout
+              </Button>
+            </Nav>
+          </Container>
+        </Navbar>
 
-          {result.map((s,index) => (
+        {/* Content Area */}
+        <div
+  style={{
+    padding: "18px",
+    marginTop: "10px",
+    backgroundColor: "white",
+    borderRadius: "8px",
+    boxShadow: "0 4px 8px rgba(0,0,0,0.1)",
+  }}
+>
+  <h2
+    className="text-center mb-4"
+    style={{ color: "#0078D7", fontWeight: "bold", marginTop: 70, fontSize: "1.75rem" }}
+  >
+    MANAGE OFFICER
+  </h2>
 
-            <tr  key={index}>
-               <td>{index + 1}</td>
-              <td>{s.name}</td>
-              <td>{s.position}</td>
-              <td>{s.gender}</td>
-              <td>{s.place}</td>
-              <td>{s.post}</td>
-              <td>{s.pin}</td>
-              <td>{s.email}</td>
-              <td>{s.phone}</td>
-              <td><img src={s.image} height="100px" width="100px"></img></td>
-              
-                    <td>
-                      {s.LOGIN_id.type == 'pending'?(
-                        <div>
-                      <a href='#' onClick={()=>acceptofficer(s.LOGIN_id._id)}>Accept</a>
-                      <a href='#' onClick={()=>rejectofficer(s.LOGIN_id._id)}>Reject</a>
-                      </div>
-                      ):(s.LOGIN_id.type)}
-                    </td> 
-            </tr>
-          )
+  <Table
+    bordered
+    hover
+    responsive
+    style={{
+      backgroundColor: "#f8f9fa",
+      borderRadius: "8px",
+      fontSize: "1rem",
+    }}
+  >
+    <thead>
+      <tr
+        style={{
+          backgroundColor: "#0078D7",
+          color: "white",
+          textAlign: "center",
+          fontSize: "0.85rem",
+        }}
+      >
+        <th>NO</th>
+        <th>NAME</th>
+        <th>POSITION</th>
+        <th>GENDER</th>
+        <th>PLACE</th>
+        <th>POST</th>
+        <th>PIN</th>
+        <th>USER-NAME</th>
+        <th>PH-NO</th>
+        <th>IMAGE</th>
+        <th>STATUS</th>
+        <th>ACTION</th>
+      </tr>
+    </thead>
+    <tbody>
+      {result.map((officer, index) => (
+        <tr
+          key={index}
+          style={{
+            textAlign: "center",
+            backgroundColor: index % 2 === 0 ? "#ffffff" : "#f1f3f5",
+            fontSize: "0.95rem",
+          }}
+        >
+          <td>{index + 1}</td>
+          <td style={{ fontWeight: "500", color: "#343A40" }}>{officer.name}</td>
+          <td>{officer.position}</td>
+          <td>{officer.gender}</td>
+          <td>{officer.place}</td>
+          <td>{officer.post}</td>
+          <td>{officer.pin}</td>
+          <td>{officer.LOGIN_id.username}</td>
+          <td>{officer.phone}</td>
+          <td>
+            <img
+              src={officer.image}
+              alt="Officer"
+              style={{
+                height: "45px",
+                width: "45px",
+                borderRadius: "5px",
+                border: "2px solid #0078D7",
+                cursor: "pointer",
+              }}
+              onClick={() => showImageFullScreen(officer.image)}
+            />
+          </td>
+          <td
+            style={{
+              fontWeight: "bold",
+              color: officer.LOGIN_id?.type === "Rejected" ? "red" : "green",
+            }}
+          >
+            {officer.LOGIN_id?.type}
+          </td>
+          <td>
+            <Button
+              variant="success"
+              size="sm"
+              style={{ padding: "5px 10px", fontSize: "0.9rem", marginRight: "5px" }}
+              onClick={() => acceptOfficer(officer.LOGIN_id?._id)}
+            >
+              Accept
+            </Button>
+            <Button
+              variant="danger"
+              size="sm"
+              style={{ padding: "5px 10px", fontSize: "0.9rem" }}
+              onClick={() => rejectOfficer(officer.LOGIN_id?._id)}
+            >
+              Reject
+            </Button>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </Table>
+</div>
 
-          )}
 
-
-        </table>
-      </form>
+      </div>
     </div>
-  )
-}
+  );
+};
